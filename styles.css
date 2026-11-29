@@ -283,7 +283,7 @@ h1 strong { font-weight: 500; }
     color: var(--text);
 }
 .deck-body li:first-child { padding-top: 0; }
-.deck-go { font-size: 15px; font-weight: 500; color: var(--ink); }
+.deck-go { margin-top: auto; font-size: 15px; font-weight: 500; color: var(--ink); }
 .deck-go i { display: inline-block; margin-left: 4px; transition: transform 0.35s var(--ease); }
 .deck:hover .deck-go i { transform: translateX(5px); }
 
