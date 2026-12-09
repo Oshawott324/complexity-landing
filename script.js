@@ -68,6 +68,11 @@
 
         formEl.addEventListener('input', (e) => e.target.classList.remove('is-bad'));
 
+        /* People with data to sell have their own site: show the way there. */
+        const supplyHint = $('#supplyHint');
+        const showSupplyHint = () => { supplyHint.hidden = formEl.elements.interest.value !== 'supply'; };
+        formEl.elements.interest.addEventListener('change', showSupplyHint);
+
         formEl.addEventListener('submit', async (e) => {
             e.preventDefault();
             const data = {};
@@ -98,6 +103,7 @@
                 const out = await res.json().catch(() => ({}));
                 if (!res.ok || !out.success) throw new Error(out.error || 'Request failed');
                 formEl.reset();
+                showSupplyHint();
                 setStatus('Got it. We\'ll be in touch.', 'ok');
             } catch (err) {
                 setStatus('Couldn\'t send. Email <a href="mailto:contact@complexity-ai.com">contact@complexity-ai.com</a> instead.', 'err');

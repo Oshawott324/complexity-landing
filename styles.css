@@ -354,6 +354,8 @@ h1 strong { font-weight: 500; }
     box-shadow: 0 0 0 3px rgba(29, 29, 23, 0.08);
 }
 .field .is-bad { border-color: var(--warn); }
+.field-hint { font-size: 14px; color: var(--muted); }
+.field-hint a { color: var(--ink); border-bottom: 1px solid currentColor; }
 .form-foot { display: flex; align-items: center; gap: 16px; flex-wrap: wrap; }
 .form-status { font-size: 15px; color: var(--muted); }
 .form-status.is-ok { color: var(--ink); }
